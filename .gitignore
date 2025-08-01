@@ -1,0 +1,6 @@
+# Don't track generated or test files
+.env
+output/
+__pycache__/
+*.pyc
+
