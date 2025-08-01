@@ -16,22 +16,21 @@ def extract_text_from_pdf(filepath: str) -> str:
         print(f"[Error extracting text] {filepath}: {e}")
     return text
 
-def move_and_rename(filepath: str, doc_type: str, output_folder: str) -> str:
+def move_and_rename(filepath: str, doc_type: str, output_folder: str, used_gpt: bool) -> str:
     """
-    Moves the file to the output folder and renames it based on its classification.
-    Returns the new filename.
+    Mueve y renombra el archivo PDF según su tipo y si se usó GPT.
     """
-    if not os.path.exists(output_folder):
-        os.makedirs(output_folder)
+    os.makedirs(output_folder, exist_ok=True)
+    subfolder_path = os.path.join(output_folder, doc_type)
+    os.makedirs(subfolder_path, exist_ok=True)
 
     filename = os.path.basename(filepath)
-    new_filename = f"{doc_type}__{filename}"
-    new_path = os.path.join(output_folder, new_filename)
-    try:
-        shutil.copy(filepath, new_path)
-    except Exception as e:
-        print(f"[Error moving file] {filepath}: {e}")
-    return new_filename
+    suffix = "__ai__" if used_gpt else ""
+    new_name = f"{doc_type}{suffix}__{filename}"
+    new_path = os.path.join(subfolder_path, new_name)
+
+    shutil.move(filepath, new_path)
+    return new_name
 
 def save_summary_csv(data: list, summary_path: str):
     """
