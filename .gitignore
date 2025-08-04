@@ -1,6 +1,29 @@
-# Don't track generated or test files
-.env
-output/
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Environment variables
+.env
+
+# Output folders
+output/
+classified/
+summary.csv
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# System
+.DS_Store
+Thumbs.db
