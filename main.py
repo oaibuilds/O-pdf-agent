@@ -1,5 +1,5 @@
-from pdf_agent.classifier import classify_pdf
-from pdf_agent.utils import extract_text_from_pdf, save_summary_csv, move_and_rename
+from o_scanner.agents.classifier_agent import classify_pdf
+from o_scanner.tools.file_utils import extract_text_from_pdf, save_summary_csv, move_and_rename
 import os
 from dotenv import load_dotenv
 

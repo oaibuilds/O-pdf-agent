@@ -1,37 +1,39 @@
-# PDF-Agent 🔍🤖
+# O-Scanner 📄🤖
 
-**AI-powered file classifier for intelligent document organization.**
+**AI-powered document scanner and classifier for intelligent file organization.**
 
-This lightweight agent scans a folder of PDF documents, extracts their text, and classifies them into categories like **invoice**, **contract**, or **CV**, using a modular GPT-based backend.
+O-Scanner processes a folder of PDF documents, extracts their content, and classifies them into categories like **invoice**, **contract**, or **CV**, using a modular GPT-based backend.
+Designed to grow into a multi-agent system with full LangChain compatibility.
 
-> 🚧 Project under active development — designed as a hands-on exploration of vertical AI agents for real-world automation.
+> ⚙️ Built as part of *The O Project*, a collection of vertical AI agents for real-world automation.
 
 ---
 
 ## 🧠 What it does
 
-- ✅ Reads and parses all `.pdf` files in a specified folder
-- ✅ Uses `PyMuPDF` to extract textual content
-- ✅ Classifies each document (via GPT or fallback rules)
-- ✅ Automatically renames and organizes files into subfolders
-- ✅ Generates a summary CSV with classifications and new filenames
+* ✅ Reads and parses all `.pdf` files in a target folder
+* ✅ Uses `PyMuPDF` to extract textual content
+* ✅ Classifies each document (via GPT or fallback rules)
+* ✅ Automatically renames and organizes files into category folders
+* ✅ Generates a summary CSV log with classification results
 
 ---
 
-## 🗂️ Folder Structure
+## 🗂️ Project Structure
 
 ```
-pdf-agent/
-├── sample_pdfs/              ← Place your test PDFs here
+O-Scanner/
+├── sample_pdfs/              ← Input PDFs for testing
 ├── output/
-│   ├── classified/           ← Classified and renamed PDFs
-│   └── summary.csv           ← Classification log
-├── pdf_agent/
-│   ├── __init__.py
-│   ├── main.py               ← Orchestration logic
-│   ├── utils.py              ← PDF parsing, I/O helpers
-│   └── classifier.py         ← GPT-based classification logic
+│   ├── classified/           ← Renamed & organized PDFs
+│   └── summary.csv           ← Classification results
+├── o_scanner/
+│   ├── agents/               ← Modular agents (GPT classifier, OCR, etc.)
+│   ├── chains/               ← Document processing flows
+│   ├── core/                 ← Base interfaces and data models
+│   └── tools/                ← I/O, logging, and utilities
 ├── .env                      ← Your OpenAI API key here
+├── main.py                   ← Entry point (calls the document flow)
 ├── README.md
 └── requirements.txt
 ```
@@ -40,7 +42,7 @@ pdf-agent/
 
 ## 🛠️ Setup
 
-1. **Clone repo**
+1. **Clone the repository**
 2. Install dependencies:
 
 ```bash
@@ -53,52 +55,56 @@ pip install -r requirements.txt
 OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxx
 ```
 
-4. Run the agent:
+4. Run the scanner:
 
 ```bash
-python -m pdf_agent.main
+python main.py
 ```
 
 ---
 
 ## 🤖 GPT Integration
 
-This project uses `gpt-3.5-turbo` for document classification. If the API key is missing or quota is exceeded, it gracefully falls back to a keyword-based rule engine.
+O-Scanner uses `gpt-3.5-turbo` for semantic classification.
+If the API key is missing or quota is exceeded, the system can fall back to a keyword-based rule engine (optional).
 
-> Future versions will explore **fine-tuning**, **vector search**, and **agentic workflows**.
+> Future releases will explore **function calling**, **RAG**, **vector search**, and **multi-agent orchestration** via LangChain or similar frameworks.
 
 ---
 
 ## 📦 Requirements
 
-- Python 3.10+
-- PyMuPDF (`fitz`)
-- pandas
-- python-dotenv
-- openai (v1.x)
+* Python 3.10+
+* PyMuPDF (`fitz`)
+* pandas
+* python-dotenv
+* openai (`v1.x`)
 
 ---
 
 ## 🚀 Why this project
 
-This is part of a larger exploration into **vertical AI agents** — domain-specific systems that automate tasks with real business impact.
+This is part of a larger exploration into **vertical AI agents** — modular, specialized systems that automate tasks with real-world impact.
+
+> Built for learning, testing, and deployment in real use cases.
 
 ---
 
 ## 📩 Contact
 
-Built by [Oriol Martínez](mailto:oriol@oaibuilds.com)  
-Let’s connect or collaborate → [LinkedIn](https://www.linkedin.com/in/oriolmartz)
+Built by [Oriol Martinez](mailto:oriol@oaibuilds.com)
+Connect → [LinkedIn](https://www.linkedin.com/in/oriolmartz)
+Explore more → [oaibuilds.com](https://oaibuilds.com)
 
 ---
 
-## 🧭 Next steps
+## 🧭 Roadmap
 
-- [ ] Add GPT function calling or RAG capabilities
-- [ ] Integrate a simple UI or CLI
-- [ ] Expand to other file types (.docx, .txt, etc.)
-- [ ] Deploy as a microservice or desktop agent
+* [ ] Add GPT function calling or RAG capabilities
+* [ ] Integrate a CLI or lightweight web UI
+* [ ] Extend to `.docx`, `.txt`, `.eml`
+* [ ] Deploy as local microservice or multi-agent backend
 
 ---
 
-*Built with purpose. Every iteration brings it closer to impact.*
+*Built with intention. Every iteration brings it closer to impact.*
