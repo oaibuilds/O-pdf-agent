@@ -3,7 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environment
+# Virtual environments
 .venv/
 env/
 venv/
@@ -11,10 +11,8 @@ venv/
 # Environment variables
 .env
 
-# Output folders
+# Outputs (classified PDFs + summary CSV)
 output/
-classified/
-summary.csv
 
 # Logs and temp files
 *.log
@@ -24,6 +22,6 @@ summary.csv
 # Jupyter
 .ipynb_checkpoints/
 
-# System
+# System files
 .DS_Store
 Thumbs.db
