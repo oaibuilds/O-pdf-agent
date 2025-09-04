@@ -19,7 +19,6 @@ def main():
             filepath = os.path.join(INPUT_FOLDER, filename)
             text = extract_text_from_pdf(filepath)
             doc_type = classify_pdf(text)
-            # Keep your original heuristic for now
             used_gpt = doc_type != "unknown"
             new_name = move_and_rename(filepath, doc_type, OUTPUT_FOLDER, used_gpt)
             summary_data.append({

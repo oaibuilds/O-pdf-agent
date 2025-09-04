@@ -12,7 +12,7 @@ def extract_text_from_pdf(filepath: str) -> str:
     try:
         with fitz.open(filepath) as doc:
             for page in doc:
-                # "text" = plain text (más estable que autodetectar)
+                # "text" = plain text (more stable than auto-detection)
                 text_parts.append(page.get_text("text"))
     except Exception as e:
         print(f"[Error extracting text] {filepath}: {e}")
@@ -22,12 +22,12 @@ def extract_text_from_pdf(filepath: str) -> str:
 _slug_re = re.compile(r"[^a-zA-Z0-9._-]+")
 
 def _slugify(name: str) -> str:
-    # Evita espacios y caracteres problemáticos en nombres de archivos
+    # Avoid spaces and problematic characters in file names
     name = name.strip().replace(" ", "_")
     return _slug_re.sub("", name) or "unknown"
 
 def _unique_path(path: str) -> str:
-    """Si path existe, añade sufijo -1, -2, ... hasta que sea único."""
+    """If path exists, add suffix -1, -2, ... until it is unique."""
     if not os.path.exists(path):
         return path
     base, ext = os.path.splitext(path)
@@ -40,8 +40,8 @@ def _unique_path(path: str) -> str:
 
 def move_and_rename(filepath: str, doc_type: str, output_folder: str, used_gpt: bool) -> str:
     """
-    Mueve y renombra el archivo PDF según su tipo y si se usó GPT.
-    Devuelve el nuevo nombre de archivo (no la ruta completa).
+    Moves and renames the PDF file according to its type and whether GPT was used.
+    Returns the new filename (not the full path).
     """
     os.makedirs(output_folder, exist_ok=True)
 
